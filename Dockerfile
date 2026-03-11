@@ -3,14 +3,14 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copy project file and restore dependencies
-COPY ["src/MVC4/MvcMusicStore/MvcMusicStore.csproj", "MvcMusicStore/"]
-RUN dotnet restore "MvcMusicStore/MvcMusicStore.csproj"
+COPY src/MVC4/MvcMusicStore/MvcMusicStore.csproj ./MvcMusicStore/
+RUN dotnet restore "./MvcMusicStore/MvcMusicStore.csproj"
 
 # Copy all source files
-COPY src/MVC4/MvcMusicStore/. MvcMusicStore/
+COPY src/MVC4/MvcMusicStore/ ./MvcMusicStore/
 
 # Build the application
-WORKDIR "/src/MvcMusicStore"
+WORKDIR /src/MvcMusicStore
 RUN dotnet build "MvcMusicStore.csproj" -c Release -o /app/build
 
 # Publish Stage
