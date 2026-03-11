@@ -37,22 +37,33 @@ builder.Services.AddDbContext<MusicStoreEntities>(options =>
 
 var app = builder.Build();
 
-// Seed the database
+// Apply database migrations and seed data
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<ILogger<Program>>();
+
     try
     {
         var context = services.GetRequiredService<MusicStoreEntities>();
+
+        // Apply pending migrations automatically
+        logger.LogInformation("Applying database migrations...");
+        context.Database.Migrate();
+        logger.LogInformation("Database migrations applied successfully.");
+
+        // Seed initial data
+        logger.LogInformation("Seeding database...");
         DbInitializer.Initialize(context);
 
         // Update album image paths to use wwwroot structure
         DatabaseUpdater.UpdateAlbumImagePaths(context);
+        logger.LogInformation("Database seeded successfully.");
     }
     catch (Exception ex)
     {
-        var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "An error occurred while seeding the database.");
+        logger.LogError(ex, "An error occurred while migrating or seeding the database.");
+        throw; // Re-throw to prevent app from starting with broken database
     }
 }
 
