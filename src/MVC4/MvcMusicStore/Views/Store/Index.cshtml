@@ -2,13 +2,45 @@
 @{
     ViewBag.Title = "Store";
 }
-<h3>Browse Genres</h3>
 
-<p>
-    Select from @Model.Count() genres:</p>
-<ul>
-    @foreach (var genre in Model)
-    {
-        <li>@Html.ActionLink(genre.Name, "Browse", new { genre = genre.Name })</li>
-    }
-</ul>
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="section-title">Browse Music Genres</h1>
+        <p class="section-subtitle">Explore @Model.Count() different genres and find your perfect sound</p>
+    </div>
+
+    <div class="row g-4">
+        @{
+            var genreIcons = new Dictionary<string, string>
+            {
+                { "Rock", "bi-lightning-charge-fill" },
+                { "Jazz", "bi-music-note-beamed" },
+                { "Metal", "bi-hurricane" },
+                { "Alternative", "bi-broadcast" },
+                { "Disco", "bi-disc-fill" },
+                { "Blues", "bi-heart-fill" },
+                { "Latin", "bi-stars" },
+                { "Reggae", "bi-sunglasses" },
+                { "Pop", "bi-star-fill" },
+                { "Classical", "bi-file-music-fill" }
+            };
+        }
+
+        @foreach (var genre in Model)
+        {
+            var icon = genreIcons.ContainsKey(genre.Name) ? genreIcons[genre.Name] : "bi-music-note";
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="@Url.Action("Browse", new { genre = genre.Name })" class="text-decoration-none">
+                    <div class="genre-card">
+                        <div class="genre-icon">
+                            <i class="bi @icon"></i>
+                        </div>
+                        <h4 class="genre-name">@genre.Name</h4>
+                        <p class="genre-description">@(genre.Description ?? "Explore " + genre.Name + " music")</p>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
