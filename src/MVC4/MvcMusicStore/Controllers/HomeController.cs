@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MvcMusicStore.Models;
 
 namespace MvcMusicStore.Controllers
@@ -31,6 +32,8 @@ namespace MvcMusicStore.Controllers
             // the albums with the highest count
 
             return storeDB.Albums
+                .Include(a => a.Artist)
+                .Include(a => a.Genre)
                 .OrderByDescending(a => a.OrderDetails.Count())
                 .Take(count)
                 .ToList();

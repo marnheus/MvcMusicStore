@@ -31,8 +31,10 @@ namespace MvcMusicStore.Controllers
 
         public ActionResult Browse(string genre)
         {
-            // Retrieve Genre genre and its Associated associated Albums albums from database
-            var genreModel = storeDB.Genres.Include(g => g.Albums)
+            // Retrieve Genre and its Associated Albums from database
+            var genreModel = storeDB.Genres
+                .Include(g => g.Albums)
+                    .ThenInclude(a => a.Artist)
                 .Single(g => g.Name == genre);
 
             return View(genreModel);
@@ -40,7 +42,15 @@ namespace MvcMusicStore.Controllers
 
         public ActionResult Details(int id) 
         {
-            var album = storeDB.Albums.Find(id);
+            var album = storeDB.Albums
+                .Include(a => a.Artist)
+                .Include(a => a.Genre)
+                .FirstOrDefault(a => a.AlbumId == id);
+
+            if (album == null)
+            {
+                return NotFound();
+            }
 
             return View(album);
         }

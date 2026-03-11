@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 
 namespace MvcMusicStore.Models
 {
@@ -90,7 +91,13 @@ namespace MvcMusicStore.Models
 
         public List<Cart> GetCartItems()
         {
-            return _db.Carts.Where(cart => cart.CartId == ShoppingCartId).ToList();
+            return _db.Carts
+                .Include(c => c.Album)
+                    .ThenInclude(a => a.Artist)
+                .Include(c => c.Album)
+                    .ThenInclude(a => a.Genre)
+                .Where(cart => cart.CartId == ShoppingCartId)
+                .ToList();
         }
 
         public int GetCount()
