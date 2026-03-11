@@ -4,13 +4,9 @@ namespace MvcMusicStore.Models
 {
     public class MusicStoreEntities : DbContext
     {
+        // Constructor for runtime (dependency injection)
         public MusicStoreEntities(DbContextOptions<MusicStoreEntities> options)
             : base(options)
-        {
-        }
-
-        // Parameterless constructor for EF Core tools (migrations)
-        public MusicStoreEntities()
         {
         }
 
@@ -20,15 +16,6 @@ namespace MvcMusicStore.Models
         public DbSet<Cart> Carts { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderDetail> OrderDetails { get; set; }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            // Used by EF Core tools when creating migrations
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=MvcMusicStore;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true");
-            }
-        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
