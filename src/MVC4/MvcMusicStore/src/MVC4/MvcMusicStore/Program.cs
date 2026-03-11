@@ -45,6 +45,9 @@ using (var scope = app.Services.CreateScope())
     {
         var context = services.GetRequiredService<MusicStoreEntities>();
         DbInitializer.Initialize(context);
+
+        // Update album image paths to use wwwroot structure
+        DatabaseUpdater.UpdateAlbumImagePaths(context);
     }
     catch (Exception ex)
     {
