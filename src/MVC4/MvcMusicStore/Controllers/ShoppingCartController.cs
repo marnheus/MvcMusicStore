@@ -1,5 +1,5 @@
 ﻿using System.Linq;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using MvcMusicStore.Models;
 using MvcMusicStore.ViewModels;
 
@@ -7,7 +7,12 @@ namespace MvcMusicStore.Controllers
 {
     public class ShoppingCartController : Controller
     {
-        MusicStoreEntities storeDB = new MusicStoreEntities();
+        private readonly MusicStoreEntities storeDB;
+
+        public ShoppingCartController(MusicStoreEntities context)
+        {
+            storeDB = context;
+        }
 
         //
         // GET: /ShoppingCart/
@@ -83,7 +88,7 @@ namespace MvcMusicStore.Controllers
             return Json(results);
         }
 
-        [ChildActionOnly]
+        // [ChildActionOnly] - Not needed in ASP.NET Core
         public ActionResult CartSummary()
         {
             var cart = ShoppingCart.GetCart(storeDB, this.HttpContext);

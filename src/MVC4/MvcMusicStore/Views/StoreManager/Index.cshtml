@@ -1,13 +1,16 @@
-﻿@model IEnumerable<MvcMusicStore.Models.Album>
+@model IEnumerable<MvcMusicStore.Models.Album>
 
-@helper Truncate(string input, int length)
-{
-    if (input.Length <= length) {
-        @input
-    } else {
-        @input.Substring(0, length)<text>...</text>
+@functions {
+    string Truncate(string input, int length)
+    {
+        if (input == null) return string.Empty;
+        if (input.Length <= length) {
+            return input;
+        } else {
+            return input.Substring(0, length) + "...";
+        }
     }
-} 
+}
 
 
 @{

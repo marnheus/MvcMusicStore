@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="utf-8" />
         <title>@ViewBag.Title - MVC Music Store</title>
         <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
         <meta name="viewport" content="width=device-width" />
-        @Styles.Render("~/Content/css")
-        @Scripts.Render("~/bundles/modernizr")
+        <link rel="stylesheet" href="~/Content/Site.css" />
     </head>
     <body>
         <header>
@@ -22,14 +21,14 @@
                         <ul id="menu">
                             <li>@Html.ActionLink("Home", "Index", "Home")</li>
                             <li>@Html.ActionLink("Store", "Index", "Store")</li>
-                            @Html.Action("CartSummary", "ShoppingCart")
+                            @* TODO: Convert to View Component - @Html.Action("CartSummary", "ShoppingCart") *@
                         </ul>
                     </nav>
                 </div>
             </div>
         </header>
         <div id="body">
-            @Html.Action("GenreMenu", "Store")
+            @* TODO: Convert to View Component - @Html.Action("GenreMenu", "Store") *@
             @RenderSection("featured", required: false)
             <section class="content-wrapper main-content clear-fix">
                 @RenderBody()
@@ -46,7 +45,7 @@
             </div>
         </footer>
 
-        @Scripts.Render("~/bundles/jquery")
+        <script src="~/Scripts/jquery-1.7.1.min.js"></script>
         @RenderSection("scripts", required: false)
     </body>
 </html>

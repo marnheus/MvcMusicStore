@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Http;
 
 namespace MvcMusicStore.Models
 {
@@ -18,17 +17,11 @@ namespace MvcMusicStore.Models
 
         public const string CartSessionKey = "CartId";
 
-        public static ShoppingCart GetCart(MusicStoreEntities db, HttpContextBase context)
+        public static ShoppingCart GetCart(MusicStoreEntities db, HttpContext context)
         {
             var cart = new ShoppingCart(db);
             cart.ShoppingCartId = cart.GetCartId(context);
             return cart;
-        }
-
-        // Helper method to simplify shopping cart calls
-        public static ShoppingCart GetCart(MusicStoreEntities db, Controller controller)
-        {
-            return GetCart(db, controller.HttpContext);
         }
 
         public void AddToCart(Album album)
@@ -157,26 +150,29 @@ namespace MvcMusicStore.Models
             return order.OrderId;
         }
 
-        // We're using HttpContextBase to allow access to cookies.
-        public string GetCartId(HttpContextBase context)
+        // We're using HttpContext to allow access to session.
+        public string GetCartId(HttpContext context)
         {
-            if (context.Session[CartSessionKey] == null)
+            var session = context.Session;
+            var cartId = session.GetString(CartSessionKey);
+
+            if (cartId == null)
             {
                 if (!string.IsNullOrWhiteSpace(context.User.Identity.Name))
                 {
-                    context.Session[CartSessionKey] = context.User.Identity.Name;
+                    cartId = context.User.Identity.Name;
                 }
                 else
                 {
                     // Generate a new random GUID using System.Guid class
                     Guid tempCartId = Guid.NewGuid();
-
-                    // Send tempCartId back to client as a cookie
-                    context.Session[CartSessionKey] = tempCartId.ToString();
+                    cartId = tempCartId.ToString();
                 }
+
+                session.SetString(CartSessionKey, cartId);
             }
 
-            return context.Session[CartSessionKey].ToString();
+            return cartId;
         }
 
         // When a user has logged in, migrate their shopping cart to

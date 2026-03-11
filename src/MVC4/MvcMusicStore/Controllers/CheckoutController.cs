@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using MvcMusicStore.Models;
 
 namespace MvcMusicStore.Controllers
@@ -8,7 +9,12 @@ namespace MvcMusicStore.Controllers
     [Authorize]
     public class CheckoutController : Controller
     {
-        MusicStoreEntities storeDB = new MusicStoreEntities();
+        private readonly MusicStoreEntities storeDB;
+
+        public CheckoutController(MusicStoreEntities context)
+        {
+            storeDB = context;
+        }
         const string PromoCode = "FREE";
 
         //
@@ -23,14 +29,11 @@ namespace MvcMusicStore.Controllers
         // POST: /Checkout/AddressAndPayment
 
         [HttpPost]
-        public ActionResult AddressAndPayment(FormCollection values)
+        public ActionResult AddressAndPayment(Order order, string promoCode)
         {
-            var order = new Order();
-            TryUpdateModel(order);
-
             try
             {
-                if (string.Equals(values["PromoCode"], PromoCode,
+                if (string.Equals(promoCode, PromoCode,
                     StringComparison.OrdinalIgnoreCase) == false)
                 {
                     return View(order);
