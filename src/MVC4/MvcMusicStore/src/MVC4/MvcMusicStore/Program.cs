@@ -23,8 +23,17 @@ builder.Services.AddSession(options =>
 });
 
 // Add Entity Framework Core DbContext
+var connectionString = builder.Configuration.GetConnectionString("MusicStoreEntities");
+
+if (string.IsNullOrEmpty(connectionString))
+{
+    throw new InvalidOperationException(
+        "Connection string 'MusicStoreEntities' not found in configuration. " +
+        "Please ensure appsettings.json contains the ConnectionStrings section.");
+}
+
 builder.Services.AddDbContext<MusicStoreEntities>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("MusicStoreEntities")));
+    options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 

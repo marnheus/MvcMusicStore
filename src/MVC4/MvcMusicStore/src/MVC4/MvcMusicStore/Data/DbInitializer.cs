@@ -70,7 +70,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Rock").GenreId,
                     ArtistId = artists.Single(a => a.Name == "AC/DC").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 },
                 new Album
                 {
@@ -78,7 +78,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Rock").GenreId,
                     ArtistId = artists.Single(a => a.Name == "AC/DC").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 },
                 new Album
                 {
@@ -86,7 +86,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Rock").GenreId,
                     ArtistId = artists.Single(a => a.Name == "Accept").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 },
                 new Album
                 {
@@ -94,7 +94,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Rock").GenreId,
                     ArtistId = artists.Single(a => a.Name == "Aerosmith").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 },
                 new Album
                 {
@@ -102,7 +102,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Alternative").GenreId,
                     ArtistId = artists.Single(a => a.Name == "Alanis Morissette").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 },
                 new Album
                 {
@@ -110,7 +110,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Alternative").GenreId,
                     ArtistId = artists.Single(a => a.Name == "Alice In Chains").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 },
                 new Album
                 {
@@ -118,7 +118,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Alternative").GenreId,
                     ArtistId = artists.Single(a => a.Name == "Audioslave").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 },
                 new Album
                 {
@@ -126,7 +126,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Blues").GenreId,
                     ArtistId = artists.Single(a => a.Name == "Eric Clapton").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 },
                 new Album
                 {
@@ -134,7 +134,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Metal").GenreId,
                     ArtistId = artists.Single(a => a.Name == "Black Sabbath").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 },
                 new Album
                 {
@@ -142,7 +142,7 @@ namespace MvcMusicStore.Data
                     GenreId = genres.Single(g => g.Name == "Rock").GenreId,
                     ArtistId = artists.Single(a => a.Name == "Foo Fighters").ArtistId,
                     Price = 8.99M,
-                    AlbumArtUrl = "/Content/Images/placeholder.png"
+                    AlbumArtUrl = "/images/placeholder.png"
                 }
             };
             context.Albums.AddRange(albums);
