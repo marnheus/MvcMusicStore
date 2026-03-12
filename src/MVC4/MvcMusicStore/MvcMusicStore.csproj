@@ -140,7 +140,9 @@
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
+    <None Include=".github\upgrades\scenarios\new-dotnet-version_4d0ba2\CONTAINERIZATION-SUMMARY.md" />
     <None Include=".github\upgrades\scenarios\new-dotnet-version_4d0ba2\DATABASE-SETUP.md" />
+    <None Include=".github\upgrades\scenarios\new-dotnet-version_4d0ba2\DOCKER-QUICKSTART.md" />
     <None Include=".github\upgrades\scenarios\new-dotnet-version_4d0ba2\MIGRATION-REPORT.md" />
   </ItemGroup>
 </Project>
